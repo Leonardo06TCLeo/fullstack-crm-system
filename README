@@ -1,0 +1,153 @@
+# Full Stack CRM System
+
+A complete Full Stack CRM system developed with React, Node.js, Express and MySQL.  
+The application includes user authentication, a dashboard and a complete client management CRUD.
+
+## Features
+
+- User login with JWT authentication
+- Protected routes
+- Client registration
+- Client listing
+- Client editing
+- Client deletion
+- Dashboard with client statistics
+- Responsive and professional interface
+
+## Technologies Used
+
+### Frontend
+
+- React
+- Vite
+- Axios
+- CSS3
+
+### Backend
+
+- Node.js
+- Express
+- MySQL
+- JWT
+- Bcrypt
+- Dotenv
+- CORS
+
+### Database
+
+- MySQL
+
+## Project Structure
+
+```text
+sistema-fullstack-clientes/
+├── backend/
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── middlewares/
+│   │   ├── routes/
+│   │   ├── database.js
+│   │   └── server.js
+│   ├── package.json
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   └── package.json
+│
+├── .gitignore
+└── README.md
+
+
+Database Setup
+Create the database in MySQL:
+CREATE DATABASE sistema_clientes;
+
+USE sistema_clientes;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS clients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100),
+    phone VARCHAR(30),
+    company VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+Backend Setup
+Access the backend folder:
+cd backend
+
+Install dependencies:
+
+npm install
+
+Create a .env file based on .env.example:
+
+PORT=3000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=sistema_clientes
+JWT_SECRET=your_secret_key
+
+Run the backend:
+
+node src/server.js
+
+The API will run at:
+http://localhost:3000
+
+Frontend Setup
+Access the frontend folder:
+cd frontend
+
+npm install
+
+Run the frontend:
+
+npm run dev
+
+The application will run at:
+
+http://localhost:5173
+API Routes
+Authentication
+POST /api/auth/register
+POST /api/auth/login
+Clients
+
+Protected routes. A valid JWT token is required.
+
+GET /api/clients
+GET /api/clients/:id
+POST /api/clients
+PUT /api/clients/:id
+DELETE /api/clients/:id
+Screenshots
+
+Add screenshots here:
+
+![Login Screen](./screenshots/login.png)
+![Dashboard](./screenshots/dashboard.png)
+Author
+
+Developed by Leonardo Contini.
+
+License
+
+This project is for educational and portfolio purposes.
+
